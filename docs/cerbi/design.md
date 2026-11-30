@@ -1,13 +1,13 @@
 # Cerbi: design document
 
-**Author:** Trevor Dane Respress, Business Systems Analyst, Titan Aviation Fuels ·
-**Status:** in production since September 2026; ERP import batches built and
+**Author:** Trevor Dane Respress, Business Systems Analyst ·
+**Status:** in production since late September 2026; ERP import batches built and
 checked by a person, production cutover pending · **As of:** 10 November 2026
 
 *This is the portfolio version of Cerbi's internal design document. The
 internal one is about 6,000 lines and lives in a private repository. Names
 of carriers, customers, coworkers and internal systems are left out here;
-the architecture, decisions and numbers are real.*
+the architecture, decisions and numbers are real, with counts rounded.*
 
 Related: [metrics](cost-and-metrics.md) ·
 [case study](case-study.md) · [decision records](decisions/) ·
@@ -29,8 +29,8 @@ vision-language model, checks each load against its business rules, and then doe
   arrived yet (a BOL before its invoice);
 - holds it in **Purgatory** for a person, with a reason of six words or fewer.
 
-In October 2026 it received **9,064 documents** carrying **13,735 loads**.
-**96.5%** of loads were filed, **51.9%** with no person touching them;
+In October 2026 it received **about 9,100 documents** carrying **about 13,700
+loads**. **96.5%** of loads were filed, **51.9%** without ever being held;
 1.5% waited in Limbo and 1.0% on a person. Duplicate checks closed 61
 duplicate invoice loads before they could be paid twice.
 
@@ -52,7 +52,7 @@ software, too:
 - **Bad input.** Handwritten tickets, phone photos and 600 dpi scans.
 - **Ambiguous senders.** Many carriers bill through the same accounting
   platforms, so the sender address often does not say who the carrier is.
-- **Many loads per document.** 1.55 loads per document on average, and one
+- **Many loads per document.** 1.52 loads per document on average, and one
   invoice can span several loads.
 
 An earlier attempt used an off-the-shelf capture product with a built-in AI
@@ -77,7 +77,7 @@ schema changed. Cerbi replaced it.
 - Replacing the ERP. Cerbi feeds it.
 - Fully automatic sender learning. A person approves every new sender rule
   (see [ADR 0004](decisions/0004-exact-before-fuzzy.md)).
-- Real-time processing. Paperwork arriving within the hour is fine, which is
+- Real-time processing. Paperwork filed within a day is fine, which is
   what makes the Batch API usable.
 
 ## 4. Architecture
@@ -85,8 +85,8 @@ schema changed. Cerbi replaced it.
 ![Cerbi architecture](architecture.svg)
 
 Cerbi is one flat Python package with no web framework and no build step. It
-runs as a service on a Windows server, stores its state in SQLite, and serves
-a single-page review app to staff signed in with their Windows accounts. The
+runs as a service on an on-premises server, stores its state in SQLite, and
+serves a single-page review app to staff signed in with their company accounts. The
 internal web platform it files into was built by a teammate.
 
 | Stage | What it does | Key design choice |
@@ -140,7 +140,7 @@ always needs a person.
   context added, rather than per-carrier prompts that drift apart.
 - **The read is a suggestion.** Extraction runs even when the sender is
   unknown, and its read of the vendor pre-fills the review card. A person
-  confirms with one click instead of searching a 3,125-row vendor list.
+  confirms with one click instead of searching a vendor list of about 3,100 rows.
 - **Evaluation-set results** (51 labelled documents, a small sample): vendor correct 92%, carrier
   ID resolved 96%, delivery state 96%, delivery date 94%, BOL number 92%,
   invoice number 84% (coverage, not correctness, for the last five).
@@ -156,7 +156,7 @@ results are collected into the ledger with the real token usage. See
 
 In October about half of the documents that needed a read went by batch,
 at about 28% less per document than a live read. Turnaround from email to filed or held was a median of 21
-hours in October, the first month of day-to-day running.
+hours in October, its first full month of day-to-day running.
 
 ### 4.5 The review app
 
@@ -193,7 +193,7 @@ The first real run taught most of this section. Within 20 minutes of the
 first live extraction, the API key was disabled. The cause was not volume
 (the run had spent almost nothing) but shape: the per-document error handler treated an
 authentication failure like a bad PDF and moved on, so one rejected request
-became about 157 failed requests in a row, which looks like credential probing from outside.
+became more than 150 failed requests in a row, a pattern that automated abuse checks are built to stop.
 Four rules came out of it, all built:
 
 1. **Debug with one document.** `run.py document <file>` drives one file end
@@ -204,8 +204,8 @@ Four rules came out of it, all built:
    See [ADR 0005](decisions/0005-circuit-breaker.md).
 3. **Never send a request that cannot succeed.** Size and page count are
    checked before sending; oversized documents are uploaded instead.
-4. **A key belongs to one application.** The key is encrypted with Windows
-   DPAPI, decrypted only into the one process that needs it, and a
+4. **A key belongs to one application.** The key is encrypted at rest,
+   decrypted only into the one process that needs it, and a
    pre-commit hook refuses anything shaped like a live key.
 
 Also:
@@ -218,7 +218,7 @@ Also:
 - **Nightly ledger backups** taken by the app itself, plus one before every
   update.
 - **Gentle on the live app.** After review agents once sent the live app
-  enough requests in a few minutes to take it down, bulk reads come from one export request and are analysed
+  too many requests in a few minutes, bulk reads come from one export request and are analysed
   locally; spot checks are one at a time, at most about 50 per task.
 
 ## 7. Testing and quality
@@ -238,7 +238,7 @@ Also:
   that shrank Purgatory (see [ADR 0006](decisions/0006-short-reasons-two-queues.md)).
 - **An analytics export** reads the whole ledger in one pass: volumes,
   outcomes, holds by reason, turnaround, cost by read path, failures and
-  corrections. In October: 5 of 9,064 documents failed outright; people
+  corrections. In October: 5 of about 9,100 documents failed outright; people
   corrected 2.0% of filed loads (a lower bound on read errors, not a
   precision figure).
 
@@ -253,8 +253,8 @@ Also:
   agent-authored, each one reviewed before merging. The repository's standing rules (short
   reasons, every command runnable from the Console, go gently on the live server) exist to keep that work consistent.
 - **Stack:** Python, SQLite, the Claude API (Messages, Files and Batch),
-  Microsoft Graph, a single-page HTML/JavaScript app, Windows Server with
-  IIS and Windows sign-in, GitHub Actions.
+  Microsoft Graph, a single-page HTML/JavaScript app on an on-premises web
+  server with company sign-in, GitHub Actions.
 
 ## 9. What is next
 

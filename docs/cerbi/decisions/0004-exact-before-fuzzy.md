@@ -8,7 +8,7 @@ The carrier on an invoice decides how it is attributed downstream. Fuzzy
 matching extracted vendor names against the vendor list was measured on 94
 real aliases: 83 correct, 7 no match (safe, falls to a person) and **4
 confidently wrong**, at scores up to 0.85. One wrong match pointed at a
-different real carrier. The same 4 failed against the full 3,125-row list,
+different real carrier. The same 4 failed against the full list of about 3,100 rows,
 so no threshold and no smaller candidate set fixes it.
 
 Sender addresses are also unreliable: many carriers bill through shared

@@ -23,8 +23,7 @@ simply early (a BOL before its invoice).
 
 - Purgatory reads as a grouped to-do list: a count under each short reason.
 - Counting every load since launch, not one month, Purgatory fell from
-  4,645 loads (12.6%) on 6 Oct to 1,358 (2.7%) on 30 Oct, while total loads
-  grew 35%.
+  12.6% of loads on 6 Oct to 2.7% on 30 Oct, while total loads grew 35%.
 - In October about 4 in 10 holds were cleared by Cerbi itself and about 4 in
   10 were replaced by a fresh read; about 1 in 10 needed a person.
 - Limbo has to be watched for paperwork that never comes; an aged-holds

@@ -1,18 +1,19 @@
 {
   "as_of": "October 2026",
   "report_run": "2026-11-10 21:05 UTC",
-  "documents": 9064,
+  "rounding": "counts to the nearest 100 from 1,000 and 10 from 100; percentages from exact counts",
+  "documents": 9100,
   "sources": {
     "Fleet telematics": {
-      "n": 3686,
+      "n": 3700,
       "pct": 40.7
     },
     "Saved email files": {
-      "n": 2971,
+      "n": 3000,
       "pct": 32.8
     },
     "Shared mailbox": {
-      "n": 2326,
+      "n": 2300,
       "pct": 25.7
     },
     "Uploads": {
@@ -21,37 +22,37 @@
     }
   },
   "outcome": {
-    "loads": 13735,
-    "filed": 13255,
+    "loads": 13700,
+    "filed": 13300,
     "filed_pct": 96.5,
-    "filed_untouched": 7133,
-    "filed_untouched_pct": 51.9,
-    "filed_with_help": 6122,
-    "filed_with_help_pct": 44.6,
-    "limbo": 211,
-    "rejected": 135,
-    "purgatory": 134,
+    "filed_never_held": 7100,
+    "filed_never_held_pct": 51.9,
+    "filed_after_hold": 6100,
+    "filed_after_hold_pct": 44.6,
+    "limbo": 210,
+    "rejected": 140,
+    "purgatory": 130,
     "limbo_pct": 1.5,
     "rejected_pct": 1.0,
     "purgatory_pct": 1.0
   },
   "holds": {
-    "total": 10731,
+    "total": 10700,
     "outcomes": {
       "Cleared by Cerbi": {
-        "n": 4621,
+        "n": 4600,
         "pct": 43.1
       },
       "Replaced by a re-read": {
-        "n": 4588,
+        "n": 4600,
         "pct": 42.8
       },
       "Cleared by a person": {
-        "n": 1122,
+        "n": 1100,
         "pct": 10.5
       },
       "Still open": {
-        "n": 345,
+        "n": 350,
         "pct": 3.2
       },
       "Discarded": {
@@ -61,10 +62,10 @@
     },
     "biggest": {
       "name": "No matching load in the ERP after a re-read",
-      "holds": 3123,
+      "holds": 3100,
       "median_h": 47.1,
       "p90_h": 160.6,
-      "cleared_by_cerbi": 2448
+      "cleared_by_cerbi": 2400
     }
   },
   "speed": {
@@ -78,7 +79,7 @@
     "corrected_pct": 2.0,
     "field_edits": {
       "BOL number": 220,
-      "load number": 144,
+      "load number": 140,
       "carrier": 93,
       "order number": 13,
       "delivery date": 6
@@ -93,27 +94,27 @@
   "read_paths": [
     {
       "path": "Read one at a time",
-      "documents": 3247,
+      "reads_pct": 31.1,
       "spend_pct": 37
     },
     {
       "path": "Batch read",
-      "documents": 3309,
+      "reads_pct": 31.7,
       "spend_pct": 27
     },
     {
       "path": "Grouped packet, batch",
-      "documents": 115,
+      "reads_pct": 1.1,
       "spend_pct": 19
     },
     {
       "path": "Grouped packet",
-      "documents": 86,
+      "reads_pct": 0.8,
       "spend_pct": 17
     },
     {
       "path": "Telematics (already typed)",
-      "documents": 3686,
+      "reads_pct": 35.3,
       "spend_pct": 0
     }
   ]

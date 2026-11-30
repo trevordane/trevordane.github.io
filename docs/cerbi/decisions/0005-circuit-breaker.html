@@ -67,7 +67,7 @@
 <h1 id="adr-0005-stop-the-run-on-credential-and-configuration-errors">ADR 0005: Stop the run on credential and configuration errors</h1>
 <p><strong>Status:</strong> accepted · <strong>Date:</strong> 15 Sep 2026</p>
 <h2 id="context">Context</h2>
-<p>On the first real run, a new API key was disabled within about 20 minutes. Usage was tiny; the problem was the shape. The per-document error handler treated every failure the same way, so the first authentication error was effectively retried by sending each remaining document: about 157 requests against a rejected key, plus requests that were too large to ever succeed. From outside that looks like credential probing.</p>
+<p>On the first real run, a new API key was disabled within about 20 minutes. Usage was tiny; the problem was the shape. The per-document error handler treated every failure the same way, so the first authentication error was effectively retried by sending each remaining document: more than 150 requests against a rejected key, plus requests that were too large to ever succeed. Automated abuse checks are built to stop exactly that pattern.</p>
 <h2 id="decision">Decision</h2>
 <p>An error is classified as belonging to the <strong>document</strong> or to the <strong>run</strong>.</p>
 <div class="tablewrap"><table>

@@ -65,7 +65,7 @@
       <nav class="docnav" aria-label="Cerbi documents"><a href="index.html"><span class="k">[0]</span> Index</a><a href="case-study.html" aria-current="page"><span class="k">[1]</span> Case study</a><a href="design.html"><span class="k">[2]</span> Design</a><a href="cost-and-metrics.html"><span class="k">[3]</span> Metrics</a><a href="demo-generator.html"><span class="k">[4]</span> Demo generator</a><a href="decisions/index.html"><span class="k">[5]</span> Decisions</a></nav>
       <article class="prose">
 <h1 id="case-study-cerbi-ai-document-automation-for-freight-paperwork">Case study: Cerbi, AI document automation for freight paperwork</h1>
-<p><strong>Role:</strong> sole designer and owner, Business Systems Analyst at Titan Aviation Fuels · <strong>When:</strong> September 2026 to now · <strong>Status:</strong> in production · <strong>Stack:</strong> Python, SQLite, Claude API (Messages, Files, Batch), Microsoft Graph, HTML/JS, Windows Server, GitHub Actions</p>
+<p><strong>Role:</strong> sole designer and owner, Business Systems Analyst at a regional aviation fuel distributor · <strong>When:</strong> September 2026 to now · <strong>Status:</strong> in production · <strong>Stack:</strong> Python, SQLite, Claude API (Messages, Files, Batch), Microsoft Graph, HTML/JS, an on-premises server, GitHub Actions</p>
 <hr>
 <h3 id="the-problem">The problem</h3>
 <p>An aviation fuel distributor receives thousands of carrier invoices, bills of lading and delivery tickets a month, many of them handwritten or scanned badly, some bundling twenty invoices in one PDF. Every one was printed, matched to a load, keyed into the ERP and filed in a cabinet by hand. An off-the-shelf capture tool with AI extraction had been tried; it could not be taught the company's rules or say why it stopped.</p>
@@ -76,22 +76,23 @@
 <h3 id="results-october-2026">Results (October 2026)</h3>
 <div class="tablewrap"><table>
 <tbody>
-<tr><td>Documents received</td><td class=r><strong>9,064</strong> (about 380 a weekday)</td></tr>
-<tr><td>Loads read</td><td class=r><strong>13,735</strong></td></tr>
+<tr><td>Documents received</td><td class=r><strong>about 9,100</strong> (about 380 a weekday)</td></tr>
+<tr><td>Loads read</td><td class=r><strong>about 13,700</strong></td></tr>
 <tr><td>Loads filed</td><td class=r><strong>96.5%</strong></td></tr>
-<tr><td>Filed with no person touching them</td><td class=r><strong>51.9%</strong></td></tr>
-<tr><td>Holds a person had to clear</td><td class=r><strong>about 1 in 10</strong>; the rest cleared themselves</td></tr>
+<tr><td>Filed without ever being held</td><td class=r><strong>51.9%</strong></td></tr>
+<tr><td>Holds a person had to clear</td><td class=r><strong>about 1 in 10</strong>; Cerbi cleared about 4 in 10 itself and a fresh read replaced about 4 in 10</td></tr>
 <tr><td>Email in to filed or held, median</td><td class=r><strong>21 hours</strong></td></tr>
 <tr><td>Duplicate invoices closed before payment</td><td class=r><strong>61 loads</strong></td></tr>
 <tr><td>Filed loads a person corrected</td><td class=r><strong>2.0%</strong>, a lower bound on errors</td></tr>
+<tr><td>Keying saved (my estimate, not measured)</td><td class=r><strong>about 5 minutes a document</strong>, roughly 750 staff hours a month</td></tr>
 </tbody></table></div>
-<p>Details and method: <a href="cost-and-metrics.html">metrics report</a>.</p>
+<p>Counts are rounded. Details and method: <a href="cost-and-metrics.html">metrics report</a>.</p>
 <h3 id="decisions-that-mattered">Decisions that mattered</h3>
-<ol><li><strong>Rules that explain themselves.</strong> Every hold names the rule that stopped it. Most improvements after launch came from staff reading hold reasons, not from model changes.</li><li><strong>Cheap and safe by default.</strong> A stub reader stands in until real reads are switched on; batches run at half price under spend caps. <a href="decisions/0001-stub-by-default.html">ADR 0001</a> · <a href="decisions/0003-batch-by-default.html">ADR 0003</a></li><li><strong>Stop the run, not the document.</strong> After an API key was disabled on the first live run (the error handler skipped past one rejected key and sent the next document, about 157 times), a circuit breaker now ends the run on any credential or configuration error. <a href="decisions/0005-circuit-breaker.html">ADR 0005</a></li><li><strong>Two kinds of "held".</strong> Purgatory for a person, Limbo for paperwork that has not arrived. A free Recheck re-decides holds when reference data changes. <a href="decisions/0006-short-reasons-two-queues.html">ADR 0006</a></li></ol>
+<ol><li><strong>Rules that explain themselves.</strong> Every hold names the rule that stopped it. Most improvements after launch came from staff reading hold reasons, not from model changes.</li><li><strong>Cheap and safe by default.</strong> A stub reader stands in until real reads are switched on; batches run at half price under spend caps. <a href="decisions/0001-stub-by-default.html">ADR 0001</a> · <a href="decisions/0003-batch-by-default.html">ADR 0003</a></li><li><strong>Stop the run, not the document.</strong> After an API key was disabled on the first live run (the error handler skipped past one rejected key and sent the next document, more than 150 times), a circuit breaker now ends the run on any credential or configuration error. <a href="decisions/0005-circuit-breaker.html">ADR 0005</a></li><li><strong>Two kinds of "held".</strong> Purgatory for a person, Limbo for paperwork that has not arrived. A free Recheck re-decides holds when reference data changes. <a href="decisions/0006-short-reasons-two-queues.html">ADR 0006</a></li></ol>
 <h3 id="how-it-was-built">How it was built</h3>
 <p>I designed the system and wrote its design (an internal document of about 6,000 lines) and the standing rules the code has to follow. AI coding agents wrote much of the code from those documents, and I reviewed and merged every change: 1,355 commits and 485 merged pull requests in six weeks, held together by about 3,800 tests that run on every push.</p>
 <h3 id="what-i-learned">What I learned</h3>
-<ul><li>Budget from production, not samples. Measured cost came in at about 1.75× the first estimate. Large packets, 2% of documents, turned out to be over a third of the spend.</li><li>Put explanations in front of the people who act on them. A six-word reason turned Purgatory from a backlog into a to-do list. Staff read those reasons and asked for rule changes, and those changes, not model changes, shrank it.</li><li>Report the strict number too. 96.5% filed sounds better than 51.9% untouched; showing both is what makes either believable.</li><li>AI agents build quickly; the hard part is the written rules that keep their work consistent.</li></ul>
+<ul><li>Budget from production, not samples. Measured cost came in at about 1.75× the first estimate. Large packets, 2% of documents, turned out to be over a third of the spend.</li><li>Put explanations in front of the people who act on them. A six-word reason turned Purgatory from a backlog into a to-do list. Staff read those reasons and asked for rule changes, and those changes, not model changes, shrank it.</li><li>Report the strict number too. 96.5% filed sounds better than 51.9% never held; showing both is what makes either believable.</li><li>AI agents build quickly; the hard part is the written rules that keep their work consistent.</li></ul>
       </article>
       <p class="gen">Generated from <a href="https://github.com/trevordane/trevordane.github.io/blob/main/docs/cerbi/case-study.md">case-study.md</a> by build.py. Figures as of October 2026.</p>
     </div>

@@ -67,7 +67,7 @@
 <h1 id="adr-0004-exact-aliases-before-fuzzy-matching-sender-rules-are-never-self-taught">ADR 0004: Exact aliases before fuzzy matching; sender rules are never self-taught</h1>
 <p><strong>Status:</strong> accepted · <strong>Date:</strong> 14 Sep 2026</p>
 <h2 id="context">Context</h2>
-<p>The carrier on an invoice decides how it is attributed downstream. Fuzzy matching extracted vendor names against the vendor list was measured on 94 real aliases: 83 correct, 7 no match (safe, falls to a person) and <strong>4 confidently wrong</strong>, at scores up to 0.85. One wrong match pointed at a different real carrier. The same 4 failed against the full 3,125-row list, so no threshold and no smaller candidate set fixes it.</p>
+<p>The carrier on an invoice decides how it is attributed downstream. Fuzzy matching extracted vendor names against the vendor list was measured on 94 real aliases: 83 correct, 7 no match (safe, falls to a person) and <strong>4 confidently wrong</strong>, at scores up to 0.85. One wrong match pointed at a different real carrier. The same 4 failed against the full list of about 3,100 rows, so no threshold and no smaller candidate set fixes it.</p>
 <p>Sender addresses are also unreliable: many carriers bill through shared accounting-platform relays, which look exactly like a single carrier's address.</p>
 <h2 id="decision">Decision</h2>
 <p>Resolution order is <strong>sender rule → exact alias → fuzzy match → person</strong>.</p>

@@ -13,8 +13,8 @@ needed within minutes.
 Routine reads go through automatic batches. A batch is submitted when
 enough documents are waiting or the oldest has waited long enough, and is
 planned, priced and trimmed to a per-batch cap and a rolling 24-hour cap
-before it is sent. Small batches with a short maximum wait keep most
-paperwork on its load within the hour. Live reads at full price remain for
+before it is sent. Small batches with a short maximum wait mean
+paperwork never waits long for a batch. Live reads at full price remain for
 single documents and a person's re-read; a rule that sends urgent loads
 live is planned.
 
