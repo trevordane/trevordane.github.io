@@ -95,11 +95,35 @@
     body.light .shade { display: none; }
     body.light .short { grid-template-columns: 1fr; }
     body.light .short .job + .job { margin-top: 6px; }
+
+    /* ?theme=light is also the ATS copy: one column, the name as the first line of
+       text, plain section names, no banner, rules, generated bullets or footer, so
+       résumé parsers read it in order. */
+    .plainhead { display: none; }
+    body.light { font-family: "Plex Sans", system-ui, sans-serif; }
+    body.light h1.sr { position: static; width: auto; height: auto; clip: auto; overflow: visible;
+      font-size: 20px; font-weight: 600; color: var(--ink); }
+    body.light .plainhead { display: block; margin: 2px 0 10px; color: var(--dim); }
+    body.light .plainhead .role { color: var(--ink); font-weight: 500; }
+    body.light .top, body.light .tag, body.light .foot { display: none; }
+    body.light .head { color: var(--cyan); font-weight: 600; text-transform: uppercase;
+      border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+    body.light .head .rule { display: none; }
+    body.light .bul { list-style: disc; padding-left: 1.3em; }
+    body.light .bul li { padding-left: 0; text-indent: 0; }
+    body.light .bul li::before { content: none; }
+    body.light .tools { display: block; }
+    body.light .tools p + p { margin-top: 2px; }
+    body.light .tools b { color: var(--ink); }
   </style>
 </head>
 <body>
   <div class="page">
     <h1 class="sr">Trevor Dane Respress</h1>
+    <div class="plainhead">
+      <p class="role">Business Systems Analyst · Applied AI and Automation</p>
+      <p>New Bern, NC · trevordrespress@gmail.com · linkedin.com/in/trevordrespress · trevordane.github.io</p>
+    </div>
     <div class="top">
       <pre class="banner" aria-hidden="true">  ______ ____   ______ _    __ ____   ____     ____   ___     _   __ ______
  /_  __// __ \ / ____/| |  / // __ \ / __ \   / __ \ /   |   / | / // ____/
@@ -125,52 +149,50 @@
     <div class="shade" aria-hidden="true"></div>
     <p class="summary">Operations and logistics professional turned business systems analyst. Builds AI-driven document automation, internal tools and paperless workflows, backed by hands-on experience in freight, finance and customer operations. Less paper. Fewer clicks.</p>
 
-    <h2 class="head"><span>[1] EXPERIENCE</span><span class="rule" aria-hidden="true"></span></h2>
+    <h2 class="head"><span data-plain="Experience">[1] EXPERIENCE</span><span class="rule" aria-hidden="true"></span></h2>
     <section class="job">
-      <div class="job-top"><h2>TITAN AVIATION FUELS</h2><p class="when">2026-07 .. present</p></div>
-      <p class="as"><b>Business Systems Analyst</b> (2026-10 ..), promoted from <b>Freight Coordinator</b> (2026-07) / New Bern, NC</p>
+      <div class="job-top"><h2>TITAN AVIATION FUELS</h2><p class="when">Jul 2026 – Present</p></div>
+      <p class="as"><b>Business Systems Analyst</b> / Oct 2026 – Present / New Bern, NC</p>
+      <p class="as"><b>Freight Coordinator</b> / Jul 2026 – Oct 2026 / built Cerbi in this role, which led to the systems role</p>
       <ul class="bul">
-        <li>Built Cerbi, a Python and Anthropic Claude API platform that reads scanned, handwritten and emailed carrier documents and files about 13,000 loads a month from about 9,000 documents.</li>
-                <li>Built a rules engine, duplicate checks and review inbox: clean invoices file and are batched for ERP import after a person checks them; the rest go to review.</li>
-        <li>Connected Cerbi to Claude agents through MCP servers; run its development with Claude Code agents and PR review.</li>
-        <li>Built Nexus, a TypeScript flare board on Cloudflare Workers where AI agents triage issues and a person decides by phone.</li>
-        <li>Integrated Microsoft Graph, the Samsara API and the company’s ERP; deployed on IIS with CI on GitHub Actions.</li>
-        <li>Built a driver-ticket reader and a pay-rate lookup tool for the company’s trucking carrier, both in daily use.</li>
-        <li>Building lane pricing from regional per-mile baselines and historical lane rates, tying charges to driver pay.</li>
-        <li>Leading the move off paper onto one internal web platform; scoping carrier data feeds (EDI 210/214, APIs) and self-hosted AI models.</li>
+        <li>Built Cerbi, an LLM document-intake pipeline (Python, Anthropic Claude API, Microsoft Graph, Samsara API) that reads scanned, handwritten and emailed carrier documents: about 9,100 documents and 13,700 loads a month, saving about 5 minutes of keying per document (roughly 750 staff hours a month).</li>
+        <li>Built its rules engine, duplicate checks and review inbox: 96.5% of loads file, about half without ever being held; 61 duplicate invoices stopped before payment in the first full month.</li>
+        <li>Directed Claude Code agents from written specs and reviewed every change: 485 merged pull requests and about 3,800 tests in six weeks; connected Cerbi to Claude agents through MCP servers.</li>
+        <li>Built Nexus, an alert-triage and approval hub (TypeScript, Cloudflare Workers): tools and AI agents raise issues and propose fixes, and a person approves merges and deploys from a phone with a passkey.</li>
+        <li>Built a driver-ticket reader and a pay-rate lookup tool for the company’s trucking carrier, both in daily use; leading the move off paper, gathering requirements from dispatch, freight, billing and accounting.</li>
       </ul>
     </section>
     <section class="job">
-      <div class="job-top"><h2>SGM LLC / SGM ApS</h2><p class="when">2022-05 .. 2026-02</p></div>
+      <div class="job-top"><h2>SGM LLC / SGM ApS</h2><p class="when">May 2022 – Feb 2026</p></div>
       <p class="as"><b>North American Logistics &amp; Customer Care Coordinator</b> / Remote</p>
       <ul class="bul">
+        <li>Ran US and EU order-to-invoice end to end, fully remote: POs, invoices, tariffs, tax IDs and shipping documents.</li>
+        <li>Wrote the SOPs, documentation and tutorials that standardized order and shipping workflows and cut errors.</li>
         <li>Escalation point for complex customer, logistics and billing issues across US and EU accounts.</li>
-        <li>Managed US and EU order lifecycles: POs, invoices, tariffs, tax IDs and shipping documents.</li>
-        <li>Designed internal systems, documentation and tutorials that standardized workflows and reduced errors.</li>
-        <li>Coordinated domestic and international freight, forwarders and invoicing, including lithium-battery (hazmat) shipments.</li>
-        <li>Managed inventory, SKUs and price lists in Dynamics AX, including demo gear across the US; quoted in AX and Salesforce.</li>
+        <li>Coordinated domestic and international freight and forwarders, including lithium-battery (hazmat) shipments.</li>
+        <li>Kept inventory, SKUs and price lists accurate in Microsoft Dynamics AX; built quotes in AX and Salesforce and fixed billing and tax errors at the source.</li>
       </ul>
     </section>
     <div class="short">
       <section class="job">
-        <div class="job-top"><h2>TIN &amp; TACO</h2><p class="when">2021-08 .. 2022-05</p></div>
+        <div class="job-top"><h2>TIN &amp; TACO</h2><p class="when">Aug 2021 – May 2022</p></div>
         <p class="as"><b>Manager</b> / Orlando, FL</p>
       </section>
       <section class="job">
-        <div class="job-top"><h2>JDR ELECTRIC</h2><p class="when">2020-07 .. 2021-08</p></div>
+        <div class="job-top"><h2>JDR ELECTRIC</h2><p class="when">Jul 2020 – Aug 2021</p></div>
         <p class="as"><b>Electrician</b> / Avon Park, FL</p>
       </section>
     </div>
 
-    <h2 class="head"><span>[2] TOOLKIT</span><span class="rule" aria-hidden="true"></span></h2>
+    <h2 class="head"><span data-plain="Skills">[2] TOOLKIT</span><span class="rule" aria-hidden="true"></span></h2>
     <div class="tools">
-      <div><h3>BUILD/</h3><ul><li>Python · TypeScript</li><li>Anthropic Claude API · MCP</li><li>LLM document extraction · OCR</li><li>Prompt design · structured outputs (JSON)</li><li>Evals · human-in-the-loop review</li><li>Internal tool development</li><li>Workflow automation</li></ul></div>
-      <div><h3>INTEGRATE/</h3><ul><li>REST APIs</li><li>Microsoft Graph · SharePoint</li><li>Samsara · Square9</li><li>Fuel-industry ERP systems · SQL</li><li>IIS · GitHub Actions</li><li>Cloudflare Workers</li></ul></div>
-      <div><h3>OPERATE/</h3><ul><li>Process optimization</li><li>Systems design</li><li>Logistics management</li><li>Cross-border trade &amp; compliance</li><li>Project management</li><li>Technical writing</li><li>Microsoft Office · Dynamics AX</li></ul></div>
+      <div data-plain="Build"><h3>BUILD/</h3><ul><li>Python · TypeScript · JavaScript</li><li>Anthropic Claude API · MCP</li><li>Document processing (IDP) · OCR</li><li>Prompt design · structured outputs</li><li>Evals · human-in-the-loop review</li><li>Internal tool development</li><li>Workflow automation</li></ul></div>
+      <div data-plain="Integrate"><h3>INTEGRATE/</h3><ul><li>REST API integrations</li><li>Microsoft Graph · SharePoint</li><li>Samsara API</li><li>Fuel-industry ERP systems · SQL</li><li>Git · GitHub Actions CI/CD · IIS</li><li>Cloudflare Workers</li></ul></div>
+      <div data-plain="Operate"><h3>OPERATE/</h3><ul><li>Requirements gathering</li><li>Stakeholder management</li><li>Process mapping · SOPs</li><li>Systems design</li><li>Technical writing</li><li>Cross-border logistics &amp; compliance</li><li>Salesforce · Microsoft Dynamics AX</li></ul></div>
     </div>
 
     <div class="projects">
-      <h2 class="head"><span>[3] PROJECTS</span><span class="rule" aria-hidden="true"></span></h2>
+      <h2 class="head"><span data-plain="Projects">[3] PROJECTS</span><span class="rule" aria-hidden="true"></span></h2>
       <div class="cards">
         <a class="card" data-project="cerbi-demo" href="https://trevordane.github.io/cerbi/">
           <h3>[ CERBI DEMO + WRITING ]</h3>
@@ -179,8 +201,8 @@
         </a>
         <a class="card" data-project="nexus" href="https://trevordane.github.io/#nexus">
           <h3>[ NEXUS ]</h3>
-          <p class="tag2">FLARE BOARD + PHONE APP / TYPESCRIPT / ~1,000 TESTS</p>
-          <p>Answers "what needs me?" across many projects and supervises AI agents from anywhere. Agents diagnose flares; a person decides by phone, with a passkey for risky approvals, merges and deploys. Also a project board, impact log and living process map.</p>
+          <p class="tag2">ALERT TRIAGE + APPROVALS / TYPESCRIPT / ~1,000 TESTS</p>
+          <p>Answers "what needs me?" across many projects and supervises AI agents from anywhere. Agents diagnose issues; a person decides by phone, with a passkey for risky approvals, merges and deploys. Also a project board, impact log and living process map.</p>
         </a>
       </div>
     </div>
@@ -198,7 +220,18 @@
       document.getElementById("site-link").href = "https://trevordane.github.io/";
     }
 
-    if (new URLSearchParams(location.search).get("theme") === "light") document.body.classList.add("light");
+    if (new URLSearchParams(location.search).get("theme") === "light") {
+      document.body.classList.add("light");
+      // Plain section names and one-line skill lists, in reading order
+      document.querySelectorAll(".head [data-plain]").forEach((el) => { el.textContent = el.dataset.plain; });
+      document.querySelectorAll(".tools > [data-plain]").forEach((col) => {
+        const items = [...col.querySelectorAll("li")].map((li) => li.textContent.replace(/ · /g, ", "));
+        const p = document.createElement("p");
+        p.innerHTML = `<b>${col.dataset.plain}:</b> `;
+        p.append(items.join(", "));
+        col.replaceWith(p);
+      });
+    }
 
     // Draw the ASCII banner as an image (4x, so it prints sharp). As text, a résumé
     // parser would read it as slashes; the name is real text in the line below.

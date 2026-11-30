@@ -40,6 +40,7 @@
       <!-- ===================== MAIN MENU ===================== -->
       <section class="screen" id="menu" aria-label="Main menu">
         <p class="body">Operations and logistics professional turned business systems analyst. I build AI-driven document automation, internal tools and paperless workflows, backed by hands-on experience in freight, finance and customer operations.</p>
+        <p class="body"><a href="mailto:trevordrespress@gmail.com">trevordrespress@gmail.com</a> <span class="dim">/</span> <a href="https://www.linkedin.com/in/trevordrespress" rel="me noopener" target="_blank">LinkedIn</a> <span class="dim">/</span> <a href="pdf/print/Trevor-Dane-Respress-Resume.pdf" download data-resume>Résumé (PDF)</a></p>
         <nav aria-label="Main menu"><pre class="menu">+==============[ MAIN MENU ]===============+
 <span class="row">|                                          |
 </span><span class="row">|   <span class="k">[1]</span>  <a href="#work" data-screen="work">Work</a> <span class="dots">.........</span> <span class="hint">invoice automation</span> |
@@ -49,7 +50,7 @@
 </span><span class="row">|   <span class="k">[2]</span>  <a href="#experience" data-screen="experience">Experience</a> <span class="dots">...</span> <span class="hint">Titan, SGM</span>         |
 </span><span class="row">|   <span class="k">[3]</span>  <a href="#toolkit" data-screen="toolkit">Toolkit</a> <span class="dots">......</span> <span class="hint">skills</span>             |
 </span><span class="row">|   <span class="k">[4]</span>  <a href="#contact" data-screen="contact">Contact</a> <span class="dots">......</span> <span class="hint">email, LinkedIn</span>    |
-</span><span class="row">|   <span class="k">[R]</span>  <a href="pdf/full/Trevor-Dane-Respress-Resume.pdf" download data-resume id="resume-link">Download résumé</a>                   |
+</span><span class="row">|   <span class="k">[R]</span>  <a href="pdf/print/Trevor-Dane-Respress-Resume.pdf" download data-resume id="resume-link">Download résumé</a>                   |
 </span><span class="row">|                                          |
 </span>+==========================================+</pre></nav>
         <p class="sel js-only">Selection: <span class="cursor" aria-hidden="true"></span> <span class="dim keys-hint">(press a number, D, N, W or R, or click)</span><span class="dim touch-hint">(tap an option)</span></p>
@@ -69,7 +70,7 @@
         <ol class="flow">
           <li><span class="n">01</span> <b>Ingest</b> freight paperwork from email (shared mailboxes through Microsoft Graph), carrier and telematics APIs, and drop folders.</li>
           <li><span class="n">02</span> <b>Identify</b> who sent each invoice, using sender rules, known aliases and the ERP’s orders.</li>
-          <li><span class="n">03</span> <b>Extract</b> the loads on every page: each document goes to Anthropic’s Claude API with one shared prompt plus what is known about that carrier, and comes back as structured JSON. Prompts are built for caching and documents are sent in batches to keep cost down.</li>
+          <li><span class="n">03</span> <b>Extract</b> the loads on every page: each document goes to Anthropic’s Claude API with one shared prompt plus what is known about that carrier, and comes back as structured JSON. Documents are sent in batches to keep cost down.</li>
           <li><span class="n">04</span> <b>Validate</b> each invoice against the business rules, in order.</li>
           <li><span class="n">05</span> <b>Review</b> anything incomplete in a review inbox, with a short reason why it stopped.</li>
           <li><span class="n">06</span> <b>File</b> everything complete, and organize it into ERP import batches that a person checks before they go in.</li>
@@ -84,7 +85,7 @@
 
       <!-- ===================== [N] NEXUS ===================== -->
       <section class="screen" id="nexus" aria-labelledby="nex-h">
-        <h2 class="head" id="nex-h"><span>[N] NEXUS : A FLARE BOARD FOR PEOPLE AND AI AGENTS</span><span class="rule" aria-hidden="true"></span></h2>
+        <h2 class="head" id="nex-h"><span>[N] NEXUS : ALERT TRIAGE AND APPROVALS FOR PEOPLE AND AI AGENTS</span><span class="rule" aria-hidden="true"></span></h2>
         <p class="body"><span class="name">Sole developer</span> <span class="dim">/ TypeScript, Cloudflare Workers / in use</span></p>
         <p class="body">A hub where tools, scheduled jobs and AI coding agents raise “flares” when something needs attention. Agents claim and diagnose them, and a person decides from a phone app. Around the flares it keeps a project board, an impact log and a living map of how the work gets done.</p>
         <dl class="kv">
@@ -139,25 +140,25 @@
       <section class="screen" id="experience" aria-labelledby="exp-h">
         <h2 class="head" id="exp-h"><span>[2] EXPERIENCE</span><span class="rule" aria-hidden="true"></span></h2>
         <div>
-          <h3><span class="when">2026-07 .. now</span>  <b>Titan Aviation Fuels</b> <span class="dim">/ Business Systems Analyst (promoted from Freight Coordinator) / New Bern, NC</span></h3>
+          <h3><span class="when">Jul 2026 – now</span>  <b>Titan Aviation Fuels</b> <span class="dim">/ New Bern, NC</span></h3>
+          <p class="dim">Business Systems Analyst, Oct 2026 – now. Freight Coordinator, Jul – Oct 2026.</p>
           <ul class="bul">
-            <li>Built Cerbi, the invoice automation platform in [1], with its rules engine and review inbox.</li>
-            <li>Connected Cerbi to Claude agents through MCP servers, and run its development with Claude Code agents, a task board and PR review.</li>
-            <li>Built Nexus, the flare board in [N]: tools raise issues, AI agents triage them and propose fixes, and a person approves, merges and deploys from a phone app with passkeys.</li>
-            <li>Built a driver-ticket reader and a pay-rate lookup tool for the company’s trucking carrier.</li>
-            <li>Leading the move off paper, consolidating dispatch, freight, billing and accounting onto one internal web platform.</li>
-            <li>Redesigning driver logging and pay ahead of automation; streamlined freight invoice matching, rates and load splits.</li>
+            <li>Built Cerbi, the invoice automation platform in [1], with its rules engine and review inbox. About 5 minutes of keying saved per document, roughly 750 staff hours a month.</li>
+            <li>Directed Claude Code agents from written specs and reviewed every change: 485 merged pull requests and about 3,800 tests in six weeks. Connected Cerbi to Claude agents through MCP servers.</li>
+            <li>Built Nexus, the alert-triage and approval hub in [N]: tools raise issues, AI agents triage them and propose fixes, and a person approves, merges and deploys from a phone app with passkeys.</li>
+            <li>Built a driver-ticket reader and a pay-rate lookup tool for the company’s trucking carrier, both in daily use.</li>
+            <li>Leading the move off paper, gathering requirements from dispatch, freight, billing and accounting to consolidate them onto one internal web platform.</li>
           </ul>
         </div>
         <div>
-          <h3><span class="when">2022-05 .. 2026-02</span>  <b>SGM LLC / SGM ApS</b> <span class="dim">/ North American Logistics &amp; Customer Care Coordinator / Remote</span></h3>
+          <h3><span class="when">May 2022 – Feb 2026</span>  <b>SGM LLC / SGM ApS</b> <span class="dim">/ North American Logistics &amp; Customer Care Coordinator / Remote</span></h3>
           <ul class="bul">
-            <li>Managed the order lifecycle across US and EU entities, ensuring accuracy in POs, invoices, tariffs, tax IDs and shipping documents.</li>
-            <li>Designed internal systems, documentation and tutorials that standardized workflows and reduced errors.</li>
-            <li>Coordinated domestic and international freight, forwarders and invoicing, including lithium-battery (hazmat) shipments.</li>
-            <li>Managed inventory in Dynamics AX, including demo equipment held across the US.</li>
-            <li>Served as the escalation point for complex customer, logistics and financial issues.</li>
-            <li>Built quotes, price lists and advanced Excel reports in Dynamics AX and Salesforce; managed purchasing, invoicing and bookkeeping.</li>
+            <li>Ran US and EU order-to-invoice end to end, fully remote: POs, invoices, tariffs, tax IDs and shipping documents.</li>
+            <li>Wrote the SOPs, documentation and tutorials that standardized order and shipping workflows and cut errors.</li>
+            <li>Coordinated domestic and international freight and forwarders, including lithium-battery (hazmat) shipments.</li>
+            <li>Kept inventory, SKUs and price lists accurate in Microsoft Dynamics AX, including demo equipment held across the US, and fixed billing and tax errors at the source.</li>
+            <li>Served as the escalation point for complex customer, logistics and billing issues across US and EU accounts.</li>
+            <li>Built quotes, sales orders and Excel reports in Dynamics AX and Salesforce; handled purchasing, invoicing and bookkeeping.</li>
           </ul>
         </div>
         <p class="dim">Earlier roles in management and electrical work are in the <a href="pdf/full/Trevor-Dane-Respress-Resume.pdf" download data-resume>full résumé</a>.</p>
@@ -167,20 +168,20 @@
       <section class="screen" id="toolkit" aria-labelledby="tool-h">
         <h2 class="head" id="tool-h"><span>[3] TOOLKIT</span><span class="rule" aria-hidden="true"></span></h2>
         <div class="cols">
-          <div><h3>BUILD</h3><ul><li>Python · TypeScript</li><li>Anthropic Claude API · MCP</li><li>LLM document extraction · OCR</li><li>Prompt design · structured outputs (JSON)</li><li>Evals: extraction accuracy</li><li>Human-in-the-loop review</li><li>Internal tool development</li><li>Workflow automation</li></ul></div>
-          <div><h3>INTEGRATE</h3><ul><li>REST APIs</li><li>Microsoft Graph · SharePoint</li><li>Samsara · Square9</li><li>Fuel-industry ERP systems · SQL</li><li>IIS · GitHub Actions</li><li>Cloudflare Workers · D1 · Durable Objects</li><li>WebAuthn passkeys · Web Push</li></ul></div>
-          <div><h3>OPERATE</h3><ul><li>Process optimization</li><li>Systems design</li><li>Logistics management</li><li>Cross-border trade &amp; compliance</li><li>Project management</li><li>Technical writing</li><li>Microsoft Office · Dynamics AX</li></ul></div>
+          <div><h3>BUILD</h3><ul><li>Python · TypeScript · JavaScript</li><li>Anthropic Claude API · Model Context Protocol (MCP)</li><li>Intelligent document processing · OCR</li><li>Prompt design · structured outputs (JSON)</li><li>Evals: field coverage and corrections</li><li>Human-in-the-loop review</li><li>Internal tool development</li><li>Workflow automation</li></ul></div>
+          <div><h3>INTEGRATE</h3><ul><li>REST API integrations</li><li>Microsoft Graph · SharePoint</li><li>Samsara API</li><li>Fuel-industry ERP systems · SQL</li><li>Git · GitHub Actions CI/CD · IIS</li><li>Cloudflare Workers · D1 · Durable Objects</li><li>WebAuthn passkeys · Web Push</li></ul></div>
+          <div><h3>OPERATE</h3><ul><li>Requirements gathering</li><li>Stakeholder management</li><li>Process mapping · SOPs</li><li>Systems design</li><li>Logistics management</li><li>Cross-border trade &amp; compliance</li><li>Technical writing</li><li>Salesforce · Microsoft Dynamics AX</li></ul></div>
         </div>
       </section>
 
       <!-- ===================== [4] CONTACT ===================== -->
       <section class="screen" id="contact" aria-labelledby="con-h">
         <h2 class="head" id="con-h"><span>[4] CONTACT</span><span class="rule" aria-hidden="true"></span></h2>
-        <p class="body"><span class="name">Less paper. Fewer clicks.</span><br>Open to demo, solutions and applied-AI roles (remote US).</p>
+        <p class="body"><span class="name">Less paper. Fewer clicks.</span></p>
         <dl class="kv">
           <dt>EMAIL</dt><dd><a href="mailto:trevordrespress@gmail.com">trevordrespress@gmail.com</a></dd>
           <dt>LINKEDIN</dt><dd><a href="https://www.linkedin.com/in/trevordrespress" rel="me noopener" target="_blank">linkedin.com/in/trevordrespress</a></dd>
-          <dt>RÉSUMÉ</dt><dd><a href="pdf/full/Trevor-Dane-Respress-Resume.pdf" download data-resume>Trevor-Dane-Respress-Resume.pdf</a></dd>
+          <dt>RÉSUMÉ</dt><dd><a href="pdf/print/Trevor-Dane-Respress-Resume.pdf" download data-resume>Trevor-Dane-Respress-Resume.pdf</a> <span class="dim">(<a href="pdf/full/Trevor-Dane-Respress-Resume.pdf" download data-resume>styled version</a>)</span></dd>
           <dt>BASED IN</dt><dd>New Bern, NC</dd>
         </dl>
       </section>

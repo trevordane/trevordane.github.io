@@ -84,12 +84,10 @@ all go into the link, so "Copy link" hands someone exactly this run.
 
 ### Applying it to another product
 
-The same pattern fits any system with linked records. For a recruiting
-product, the world would be a company: departments, open jobs with real
-stages, hiring managers and interviewers with calendars. Candidates come
-next, drawn from that world, so every application belongs to a real job
-and moves through that job's stages. Scenarios would be settings like
-"busy hiring week" or "one role with a flood of applicants", with a beat
-to make sure the interesting moment, such as an offer being approved,
-happens early. Themes would be lists of job titles, locations and
-languages for each industry or market.
+The same pattern fits any system with linked records. Build the world
+first (the organisations, people and reference data), then draw every
+record from it, so each one points at something real and moves through
+real stages. Scenarios are settings, such as a busy week or one account
+with a flood of activity, and beats make sure the interesting moment
+happens early. Themes are lists of names, places and languages for each
+market.

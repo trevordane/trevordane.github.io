@@ -97,7 +97,7 @@ a:hover { color: var(--amber); }
   left: 0; width: 22%;
   background: linear-gradient(90deg, transparent, rgba(95, 242, 232, .35) 50%, rgba(255, 236, 200, .9) 88%, #fff 96%, transparent);
   transform: translateX(-100%);
-  animation: chase 3.4s cubic-bezier(.45, 0, .55, 1) .6s infinite;
+  animation: chase 3.4s cubic-bezier(.45, 0, .55, 1) .6s 9;   /* about 30s, then it rests off the edge */
 }
 @keyframes chase {
   0% { transform: translateX(-100%); }

@@ -9,7 +9,7 @@ self-hosted.
 | `index.html` | The site: a 1990s-style bulletin board. All content lives here. |
 | `bbs.css` | The board's look: monospace grid, ASCII banner and menu, Blade Runner colours. |
 | `bbs.js` | One board screen at a time: number keys or clicks, N for Nexus, W for Writing, Q/Esc back to the menu, D for the simulation, R for the résumé. |
-| `banner.js` | Banner animation: a random intro on each load (type, decode, scan, boot), then a shimmer every 5s with a glitch in its place every 3rd–5th time. `?intro=<name>` forces an intro for testing. |
+| `banner.js` | Banner animation: a random intro on each load (type, decode, scan, boot), then a shimmer every 5s with a glitch in its place every 3rd–5th time, stopping after six effects (about 30s) so the page settles. `?intro=<name>` forces an intro for testing. |
 | `sound.js` | Optional background sound (off until the visitor turns it on: footer switch or S key; remembered): a hum + hiss loop, and a static burst on each banner glitch. Browsers block sound until the first click, tap or key, so a remembered "on" reads "on, click to start" until then. |
 | `cerbi/` | Interactive Cerbi demo (generated, fictional data), linked from [1] Work. `generator.js` builds each run from a scenario, theme and seed; `cerbi.js` plays it back (pace is `T` and `SPEED` at the top). |
 | `docs/cerbi/` | Cerbi case study, design document, decision records and metrics. Built from Markdown by `build.py`. |
@@ -17,10 +17,11 @@ self-hosted.
 | `screen.css` | Monitor housing and frosted glass around the board. |
 | `fonts.css` | `@font-face` for every font, shared by the site and the résumé. |
 | `site.js` | Footer year. |
-| `resume.html` | Source of both résumé PDFs (BBS style). Edit this, not the PDFs. |
-| `pdf/full/` | Résumé with Projects (Cerbi Demo, Writing, Nexus). Linked from the site. |
-| `pdf/no-projects/` | Résumé with no Projects section. Not linked; for sending. |
-| `tools/export-resume.js` | Regenerates both PDFs. |
+| `resume.html` | Source of all three résumé PDFs. Edit this, not the PDFs. |
+| `pdf/print/` | Plain, light résumé with standard headings that application systems can parse. The main résumé link on the site. |
+| `pdf/full/` | Styled BBS résumé with Projects (Cerbi Demo, Writing, Nexus). Linked from the site as the styled version. |
+| `pdf/no-projects/` | Styled résumé with no Projects section. |
+| `tools/export-resume.js` | Regenerates all three PDFs. |
 | `fonts/` | IBM Plex Sans + Mono, Source Serif 4, Michroma, DSEG7 (all SIL OFL, see `LICENSES.txt`). |
 | `assets/` | Images, and `assets/audio/` (CC0 sounds; sources in its `LICENSES.txt`). |
 

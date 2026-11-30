@@ -30,17 +30,17 @@ PAGES = [
 
 INDEX_MD = """# Cerbi: documents
 
-Cerbi is the AI document automation platform I built at Titan Aviation
-Fuels. It reads scanned and handwritten freight paperwork, files what is
+Cerbi is the AI document automation platform I built at a regional
+aviation fuel distributor. It reads scanned and handwritten freight paperwork, files what is
 complete and holds the rest for a person with a short reason. These pages
 are the portfolio versions of its documents: carrier, customer, coworker
 and internal system names are left out; the architecture, decisions and
-numbers are real.
+numbers are real, with counts rounded.
 
 | October 2026 | |
 |---|---:|
-| Documents received | **9,064** |
-| Loads filed | **96.5%** (51.9% with no person touching them) |
+| Documents received | **about 9,100** |
+| Loads filed | **96.5%** (51.9% without ever being held) |
 | Duplicate invoices closed before payment | **61 loads** |
 
 | Read | What it is |
@@ -286,17 +286,17 @@ def _legend(svg, items, x0, y, colw=300):
 
 def chart_outcome(m) -> str:
     o = m["outcome"]
-    parts = [("Filed, untouched", o["filed_untouched"], o["filed_untouched_pct"], CYAN),
-             ("Filed after a hold", o["filed_with_help"], o["filed_with_help_pct"], "#2a9d96"),
+    parts = [("Filed, never held", o["filed_never_held"], o["filed_never_held_pct"], CYAN),
+             ("Filed after a hold", o["filed_after_hold"], o["filed_after_hold_pct"], "#2a9d96"),
              ("Purgatory", o["purgatory"], o["purgatory_pct"], AMBER),
              ("Limbo", o["limbo"], o["limbo_pct"], BOX),
              ("Rejected", o["rejected"], o["rejected_pct"], LINE)]
     w, x0, bw = 640, 20, 600
-    title = f"{o['loads']:,} loads by status: " + ", ".join(f"{n.lower()} {p}%" for n, _, p, _ in parts)
-    svg = _svg_open(w, 196, "c1t", title, f"{o['loads']:,} loads by status, {m['as_of']}")
+    title = f"About {o['loads']:,} loads by status: " + ", ".join(f"{n.lower()} {p}%" for n, _, p, _ in parts)
+    svg = _svg_open(w, 196, "c1t", title, f"About {o['loads']:,} loads by status, {m['as_of']}")
     x = x0
     for name, n, pct, col in parts:
-        width = bw * n / o["loads"]
+        width = bw * pct / 100      # shares come from exact counts; counts are rounded
         svg.append(f'<rect x="{x:.1f}" y="40" width="{max(width - 1, 1):.1f}" height="34" fill="{col}"/>')
         x += width
     _legend(svg, [(f"{n} {v:,} · {p}%", c) for n, v, p, c in parts], x0, 104)
@@ -325,11 +325,11 @@ def chart_holds(m) -> str:
             "Still open": BOX, "Discarded": LINE}
     parts = [(k, v["n"], v["pct"], cols[k]) for k, v in h["outcomes"].items()]
     w, x0, bw = 640, 20, 600
-    title = f"How {h['total']:,} holds ended: " + ", ".join(f"{n.lower()} {p}%" for n, _, p, _ in parts)
-    svg = _svg_open(w, 220, "c2t", title, f"How {h['total']:,} holds ended, {m['as_of']}")
+    title = f"How about {h['total']:,} holds ended: " + ", ".join(f"{n.lower()} {p}%" for n, _, p, _ in parts)
+    svg = _svg_open(w, 220, "c2t", title, f"How about {h['total']:,} holds ended, {m['as_of']}")
     x = x0
     for name, n, pct, col in parts:
-        width = bw * n / h["total"]
+        width = bw * pct / 100
         svg.append(f'<rect x="{x:.1f}" y="40" width="{max(width - 1, 1):.1f}" height="34" fill="{col}"/>')
         x += width
     _legend(svg, [(f"{n} {v:,} · {p}%", c) for n, v, p, c in parts], x0, 104)

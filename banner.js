@@ -1,7 +1,8 @@
 // Banner animation.
 // On load: one intro picked at random (type, decode, scan or boot).
 // Then every 5 seconds: a shimmer, except that every 3rd to 5th time (re-rolled
-// after each one) a glitch plays instead.
+// after each one) a glitch plays instead. It stops after MAX_EFFECTS (about
+// 30 seconds), so the page settles for anyone reading it (WCAG 2.2.2).
 // Off for prefers-reduced-motion. The banner is aria-hidden, so screen readers
 // are unaffected; the name they read is the sr-only <h1>.
 (() => {
@@ -10,6 +11,7 @@
 
   const INTERVAL = 5000;
   const GLITCH_EVERY = [3, 5];   // a glitch replaces the shimmer every 3rd to 5th time
+  const MAX_EFFECTS = 6;         // then the banner rests; 6 is enough for at least one glitch
 
   // The banner as a grid of characters: name rows (cyan) then surname rows (amber)
   const original = banner.innerHTML;
@@ -122,7 +124,7 @@
     // Effects start every INTERVAL ms, measured start to start
     let untilGlitch = between(GLITCH_EVERY);
     let next = performance.now() + INTERVAL;
-    for (;;) {
+    for (let played = 0; played < MAX_EFFECTS; played++) {
       await wait(next - performance.now());
       // Back from a background tab (timers and frames pause there): carry on from now
       // rather than playing every missed effect back to back

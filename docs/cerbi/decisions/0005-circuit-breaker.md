@@ -7,9 +7,9 @@
 On the first real run, a new API key was disabled within about 20 minutes.
 Usage was tiny; the problem was the shape. The per-document error
 handler treated every failure the same way, so the first authentication
-error was effectively retried by sending each remaining document: about 157
+error was effectively retried by sending each remaining document: more than 150
 requests against a rejected key, plus requests that were too large to ever
-succeed. From outside that looks like credential probing.
+succeed. Automated abuse checks are built to stop exactly that pattern.
 
 ## Decision
 

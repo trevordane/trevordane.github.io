@@ -1,8 +1,8 @@
 # Case study: Cerbi, AI document automation for freight paperwork
 
-**Role:** sole designer and owner, Business Systems Analyst at Titan Aviation Fuels ·
+**Role:** sole designer and owner, Business Systems Analyst at a regional aviation fuel distributor ·
 **When:** September 2026 to now · **Status:** in production ·
-**Stack:** Python, SQLite, Claude API (Messages, Files, Batch), Microsoft Graph, HTML/JS, Windows Server, GitHub Actions
+**Stack:** Python, SQLite, Claude API (Messages, Files, Batch), Microsoft Graph, HTML/JS, an on-premises server, GitHub Actions
 
 ---
 
@@ -35,16 +35,17 @@ be taught the company's rules or say why it stopped.
 
 | | |
 |---|---:|
-| Documents received | **9,064** (about 380 a weekday) |
-| Loads read | **13,735** |
+| Documents received | **about 9,100** (about 380 a weekday) |
+| Loads read | **about 13,700** |
 | Loads filed | **96.5%** |
-| Filed with no person touching them | **51.9%** |
-| Holds a person had to clear | **about 1 in 10**; the rest cleared themselves |
+| Filed without ever being held | **51.9%** |
+| Holds a person had to clear | **about 1 in 10**; Cerbi cleared about 4 in 10 itself and a fresh read replaced about 4 in 10 |
 | Email in to filed or held, median | **21 hours** |
 | Duplicate invoices closed before payment | **61 loads** |
 | Filed loads a person corrected | **2.0%**, a lower bound on errors |
+| Keying saved (my estimate, not measured) | **about 5 minutes a document**, roughly 750 staff hours a month |
 
-Details and method: [metrics report](cost-and-metrics.md).
+Counts are rounded. Details and method: [metrics report](cost-and-metrics.md).
 
 ### Decisions that mattered
 
@@ -57,7 +58,7 @@ Details and method: [metrics report](cost-and-metrics.md).
    [ADR 0003](decisions/0003-batch-by-default.md)
 3. **Stop the run, not the document.** After an API key was disabled on the
    first live run (the error handler skipped past one rejected key and sent the next
-   document, about 157 times), a circuit
+   document, more than 150 times), a circuit
    breaker now ends the run on any credential or configuration error.
    [ADR 0005](decisions/0005-circuit-breaker.md)
 4. **Two kinds of "held".** Purgatory for a person, Limbo for paperwork that
@@ -82,6 +83,6 @@ together by about 3,800 tests that run on every push.
   reasons and asked for rule changes, and those changes, not model changes,
   shrank it.
 - Report the strict number too. 96.5% filed sounds better than 51.9%
-  untouched; showing both is what makes either believable.
+  never held; showing both is what makes either believable.
 - AI agents build quickly; the hard part is the written rules that keep
   their work consistent.
