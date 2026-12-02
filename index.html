@@ -81,6 +81,15 @@
           <li><b>Measure, then scale.</b> Extraction cost and field coverage were measured on real documents before the full backlog was run, and every figure in the design is labelled as measured or estimated.</li>
           <li><b>Built to be operated.</b> Integrated with Microsoft Graph, the Samsara API and the company’s ERP; deployed on IIS with CI on GitHub Actions, so changes ship the same way every time.</li>
         </ul>
+        <h3 class="dim">-- ALSO BUILT ON CERBI: DRIVER PAYROLL --</h3>
+        <p class="body">Weekly pay for the company’s own truck drivers, from the paperwork they send in from the road to a pay summary in each driver’s inbox.</p>
+        <ol class="flow">
+          <li><span class="n">01</span> <b>Collect</b> each driver’s loads from the fleet app (Samsara API) into a Sunday-to-Saturday pay week by delivery date. Split deliveries are paired, and a half that never arrived is flagged.</li>
+          <li><span class="n">02</span> <b>Price</b> every load in one Excel workbook a week, with its freight rate and fuel surcharge already filled in from a rate book kept as rules by terminal and delivery site.</li>
+          <li><span class="n">03</span> <b>Pay</b> through the workbook’s own formulas: 23 pay categories per driver (freight cut, deadhead, time off, holidays, a six-day bonus, lead duty), with a drill-down behind every total. Drive and on-duty hours come in from the fleet app, and a driver not yet on the pay list gets default rates.</li>
+          <li><span class="n">04</span> <b>Read back</b> the filled-in workbook as typed, with no AI, whether it is emailed in or uploaded. Once a week locks for payroll a late sheet is refused, and anything owed on it carries to the next week instead of being paid twice.</li>
+          <li><span class="n">05</span> <b>Tell</b> each driver by email about only their own loads and pay, checked to the cent against the payroll total before it can go. A test send comes first, and a person presses Send.</li>
+        </ol>
       </section>
 
       <!-- ===================== [N] NEXUS ===================== -->
@@ -147,6 +156,7 @@
             <li>Directed Claude Code agents from written specs and reviewed every change: 485 merged pull requests and about 3,800 tests in six weeks. Connected Cerbi to Claude agents through MCP servers.</li>
             <li>Built Nexus, the alert-triage and approval hub in [N]: tools raise issues, AI agents triage them and propose fixes, and a person approves, merges and deploys from a phone app with passkeys.</li>
             <li>Built a driver-ticket reader and a pay-rate lookup tool for the company’s trucking carrier, both in daily use.</li>
+            <li>Built the trucking carrier’s weekly driver payroll on Cerbi, from the loads drivers send in to a pay summary for each driver. How it works is in [1].</li>
             <li>Leading the move off paper, gathering requirements from dispatch, freight, billing and accounting to consolidate them onto one internal web platform.</li>
           </ul>
         </div>
